@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 35 92%;
+    --foreground: 20 14 4%;
+    --card: 42 35 96%;
+    --card-foreground: 20 14 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 20 14 4%;
+    --primary: 20 14 4%;
+    --primary-foreground: 42 35 96%;
+    --secondary: 42 20 85%;
+    --secondary-foreground: 20 14 4%;
+    --muted: 42 20 90%;
+    --muted-foreground: 42 10 45%;
+    --accent: 42 20 85%;
+    --accent-foreground: 20 14 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 42 15 80%;
+    --input: 42 15 80%;
+    --ring: 20 14 4%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background-color: #FAF9F6;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Handwriting font */
+.handwritten {
+  font-family: var(--font-handwritten), 'Comic Sans MS', cursive;
+  font-weight: 400;
+}
+
+/* Paper texture effect */
+.paper-bg {
+  background-color: #FAF9F6;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 4px
+    );
+}
+
+.paper-shadow {
+  box-shadow: 
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Calendar day cell */
+.day-cell {
+  @apply paper-bg border border-gray-200/50 rounded-lg p-2 transition-all;
+  min-height: 120px;
+  background-color: #FAF9F6;
+}
+
+.day-cell:hover {
+  @apply shadow-md;
+  background-color: #F8F7F4;
+}
+
+.day-cell.active {
+  @apply ring-2 ring-primary/20;
+  background-color: #F5F4F1;
+}
+
+/* Canvas container */
+.canvas-container {
+  @apply relative w-full h-full;
+  background-color: transparent;
+  cursor: crosshair;
+}
+
+.canvas-container.drawing {
+  cursor: crosshair;
+}
+
+.canvas-container.moving {
+  cursor: move;
+}
+
+/* Ink effect */
+@keyframes inkDry {
+  0% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.ink-dry {
+  animation: inkDry 0.3s ease-in;
+}
+
+/* Task checkbox */
+.task-checkbox {
+  @apply w-5 h-5 rounded border-2 border-gray-300 cursor-pointer transition-all;
+  background-color: transparent;
+}
+
+.task-checkbox:hover {
+  @apply border-primary;
+}
+
+.task-checkbox.checked {
+  @apply bg-primary border-primary;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Smooth transitions */
+.smooth-transition {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF9F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D1C7;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B8B5AB;
+}
+
